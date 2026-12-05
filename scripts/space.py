@@ -44,7 +44,7 @@ def fetch(token):
         contributionCalendar{ totalContributions weeks{ contributionDays{ contributionCount date weekday } } } }
       repositories(ownerAffiliations:OWNER, isFork:false, first:100, privacy:PUBLIC){
         totalCount
-        nodes{ stargazerCount
+        nodes{ stargazerCount primaryLanguage{ name color }
           languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name color } } } } } } }"""
     u = gql(q, {"login": USER}, token)["user"]
     commits = 0
@@ -56,10 +56,17 @@ def fetch(token):
         commits += cc["totalCommitContributions"] + cc["restrictedContributionsCount"]
     langs = {}
     for repo in u["repositories"]["nodes"]:
+        primary = (repo["primaryLanguage"] or {}).get("name")
+        seen = set()
         for e in repo["languages"]["edges"]:
-            n = e["node"]["name"]
-            langs.setdefault(n, [0, e["node"]["color"] or "#94a3b8"])
-            langs[n][0] += e["size"]
+            n = CANON.get(e["node"]["name"], e["node"]["name"])
+            if n in MARKUP or n in seen:
+                continue
+            seen.add(n)
+            is_primary = CANON.get(primary, primary) == n
+            slot = langs.setdefault(n, [0, LANG_COLORS.get(n, e["node"]["color"] or "#94a3b8"), 0])
+            slot[0] += 3 if is_primary else 1   # weight: main language of a repo counts 3x
+            slot[2] += 1                        # number of repos using it
     cal = u["contributionsCollection"]["contributionCalendar"]
     weeks = [[(d["date"], d["weekday"], d["contributionCount"]) for d in w["contributionDays"]] for w in cal["weeks"]]
     return {
@@ -85,9 +92,19 @@ def sample():
             d += timedelta(days=1)
         weeks.append(wk)
     return {"created": "2017-03-01", "followers": 0, "repos": 16, "stars": 0, "commits": 97,
-            "langs": {"JavaScript": [360, "#f1e05a"], "HTML": [230, "#e34c26"], "Jupyter Notebook": [163, "#DA5B0B"],
-                      "CSS": [133, "#563d7c"], "Python": [52, "#3572A5"], "C#": [30, "#178600"]},
+            "langs": {"C#": [16, "#9b6fd6", 6], "Python": [9, "#4f86c6", 4], "JavaScript": [8, "#e6c84f", 5],
+                      "TypeScript": [3, "#4a8fd4", 1], "HCL": [2, "#8a6fd1", 1], "Java": [1, "#b07219", 1]},
             "weeks": weeks, "year_total": sum(c for w in weeks for _, _, c in w)}
+
+
+# Fuel mix counts repositories, not bytes: generated HTML/notebook output would
+# otherwise drown out lean C# source. Markup is not counted as code.
+PRIMARY_STACK = "C#"
+MARKUP = {"HTML", "CSS", "SCSS", "Less", "Dockerfile", "Shell", "PowerShell", "Batchfile",
+          "Makefile", "Procfile", "Jinja", "Handlebars", "Mustache"}
+CANON = {"Jupyter Notebook": "Python"}
+LANG_COLORS = {"C#": "#9b6fd6", "Python": "#4f86c6", "JavaScript": "#e6c84f", "TypeScript": "#4a8fd4",
+               "HCL": "#8a6fd1", "Bicep": "#5aa9c9"}
 
 
 # ───────────────────────────── drawing kit ─────────────────────────────
@@ -279,9 +296,11 @@ def stats_sheet(s):
 
     # fuel mix rocket
     total = sum(v[0] for v in s["langs"].values()) or 1
-    top = sorted(s["langs"].items(), key=lambda kv: -kv[1][0])[:5]
+    ranked = sorted(s["langs"].items(), key=lambda kv: (kv[0] != PRIMARY_STACK, -kv[1][0]))
+    top = ranked[:5]
     other = total - sum(v[0] for _, v in top)
-    rows = [(n, v[0], v[1]) for n, v in top] + ([("Other", other, "#64748b")] if other > 0 else [])
+    other_repos = sum(v[2] for _, v in ranked[5:])
+    rows = [(n, v[0], v[1], v[2]) for n, v in top] + ([("Other", other, "#64748b", other_repos)] if other > 0 else [])
     rx0, ry0, rw, rh = 640, 138, 44, 205
     o.append(f'<text x="560" y="44" class="mono" style="font-size:11px;fill:{PINK}">◉ FUEL MIX</text>')
     o.append('<text x="560" y="70" style="font-size:22px;font-weight:700">What I code in</text>')
@@ -293,12 +312,12 @@ def stats_sheet(s):
     o.append(f'<rect x="{rx0+5}" y="{seg_top-2}" width="{rw-10}" height="{seg_h+4}" rx="7" fill="#0f172a"/>')
     o.append('<g clip-path="url(#tank)">')
     mids = []
-    for name, size, col in rows:
+    for name, size, col, nrepos in rows:
         h = seg_h * size / total
         col = mute(col)
         o.append(f'<rect x="{rx0+7}" y="{yy:.1f}" width="{rw-14}" height="{h:.1f}" fill="{col}"/>'
                  f'<rect x="{rx0+7}" y="{yy:.1f}" width="{(rw-14)*.35:.1f}" height="{h:.1f}" fill="#fff" opacity=".18"/>')
-        mids.append((yy + h / 2, name, 100 * size / total, col))
+        mids.append((yy + h / 2, name, nrepos, col))
         yy += h
     o.append('</g></g>')
     # labels, spread so they never collide
@@ -307,11 +326,12 @@ def stats_sheet(s):
         ly[i] = max(ly[i], ly[i - 1] + 34)
     shift = max(0, ly[-1] - (ry0 + rh + 10)) if ly else 0
     ly = [y - shift for y in ly]
-    for (my, name, pct, col), lyy in zip(mids, ly):
+    for (my, name, nrepos, col), lyy in zip(mids, ly):
+        sub = ("primary · " if name == PRIMARY_STACK else "") + f"{nrepos} repo{'s' if nrepos != 1 else ''}"
         o.append(f'<path d="M{rx0+rw+4} {my:.1f} C{rx0+rw+30} {my:.1f} {rx0+rw+30} {lyy:.1f} {rx0+rw+50} {lyy:.1f}" fill="none" stroke="{col}" stroke-opacity=".7"/>'
                  f'<circle cx="{rx0+rw+52}" cy="{lyy:.1f}" r="3" fill="{col}"/>'
                  f'<text x="{rx0+rw+62}" y="{lyy+1:.1f}" style="font-size:14px;font-weight:700">{escape(name)}</text>'
-                 f'<text x="{rx0+rw+62}" y="{lyy+15:.1f}" class="mono" style="font-size:10px;fill:#94a3b8">{pct:.1f}% of fuel</text>')
+                 f'<text x="{rx0+rw+62}" y="{lyy+15:.1f}" class="mono" style="font-size:10px;fill:{GOLD if name == PRIMARY_STACK else "#94a3b8"}">{sub}</text>')
     o.append("</svg>")
     return "\n".join(o)
 
