@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/space-hero.svg" width="100%" alt="Aniket Ghosh, Senior Backend Engineer (.NET, Azure, distributed systems). A rocket flies past a ringed purple planet. Open to remote roles."/>
+<img src="assets/space-hero.svg" width="100%" alt="Aniket Ghosh, Senior Backend Engineer (.NET, Azure, distributed systems). A rocket flies past a ringed planet. Open to remote roles."/>
 
-<a href="https://aniketghosh98.netlify.app/"><img src="https://img.shields.io/badge/🪐_PORTFOLIO-aniketghosh98.netlify.app-a78bfa?style=for-the-badge&labelColor=0d0b2b"/></a>
-<a href="https://indiainnumbers.org/faceify/"><img src="https://img.shields.io/badge/🚀_TRY-FACEIFY-f472b6?style=for-the-badge&labelColor=0d0b2b"/></a>
-<a href="https://sohogi.onrender.com"><img src="https://img.shields.io/badge/🌌_EXPLORE-SOHOGI_SPACE-67e8f9?style=for-the-badge&labelColor=0d0b2b"/></a>
+<a href="https://aniketghosh98.netlify.app/"><img src="https://img.shields.io/badge/PORTFOLIO-aniketghosh98.netlify.app-d4b47a?style=for-the-badge&labelColor=111722"/></a>
+<a href="https://indiainnumbers.org/"><img src="https://img.shields.io/badge/READ-INDIA_IN_NUMBERS-b4673f?style=for-the-badge&labelColor=111722"/></a>
+<a href="https://sohogi.onrender.com"><img src="https://img.shields.io/badge/EXPLORE-SOHOGI_SPACE-9fb7d4?style=for-the-badge&labelColor=111722"/></a>
 
 <br/><br/>
 
@@ -14,11 +14,11 @@
 
 <table>
   <tr>
-    <td><a href="https://github.com/ketu98/faceify"><img src="assets/space-mission-1.svg" width="100%" alt="Mission 01: Faceify, photo to living ASCII portrait"/></a></td>
+    <td><a href="https://github.com/ketu98/workflow-engine-simulator"><img src="assets/space-mission-1.svg" width="100%" alt="Mission 01: Workflow Engine, .NET approval routing with parallel and sequential multi-level approvals"/></a></td>
     <td><a href="https://github.com/ketu98/research-engine"><img src="assets/space-mission-2.svg" width="100%" alt="Mission 02: research-engine, autonomous journal-style paper writer"/></a></td>
   </tr>
   <tr>
-    <td><a href="https://github.com/ketu98/disaster-management"><img src="assets/space-mission-3.svg" width="100%" alt="Mission 03: Darjeeling Hills Hazard Watch, disaster early warning"/></a></td>
+    <td><a href="https://indiainnumbers.org/"><img src="assets/space-mission-3.svg" width="100%" alt="Mission 03: India in Numbers, India explained in sourced numbers"/></a></td>
     <td><a href="https://github.com/ketu98/sohogi"><img src="assets/space-mission-4.svg" width="100%" alt="Mission 04: Sohogi Space, interactive space-learning platform"/></a></td>
   </tr>
 </table>

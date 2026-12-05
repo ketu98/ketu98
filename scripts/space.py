@@ -20,7 +20,7 @@ ASSETS = os.path.join(ROOT, "assets")
 
 SANS = "'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif"
 MONO = "'JetBrains Mono',Consolas,'DejaVu Sans Mono',monospace"
-CYAN, PINK, VIOLET, GOLD = "#67e8f9", "#f472b6", "#a78bfa", "#fcd34d"
+CYAN, PINK, VIOLET, GOLD = "#9fb7d4", "#c9a0a8", "#a9a3c9", "#d4b47a"  # steel, dusty rose, lavender grey, champagne
 
 
 # ─────────────────────────────── data ────────────────────────────────
@@ -94,7 +94,7 @@ def sample():
 def head(W, H, css=""):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
 <style>
-  text{{font-family:{SANS};fill:#e2e8f0}}
+  text{{font-family:{SANS};fill:#e5e7eb}}
   .mono{{font-family:{MONO};letter-spacing:.12em}}
   .tw{{animation:tw 3s ease-in-out infinite}} @keyframes tw{{0%,100%{{opacity:1}}50%{{opacity:.15}}}}
   .flame{{transform-box:fill-box;transform-origin:100% 50%;animation:fl .12s ease-in-out infinite alternate}}
@@ -107,18 +107,18 @@ def head(W, H, css=""):
 </style>
 <defs>
   <linearGradient id="space" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#05030f"/><stop offset=".55" stop-color="#0d0b2b"/><stop offset="1" stop-color="#071a33"/></linearGradient>
-  <radialGradient id="neb1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
-  <radialGradient id="neb2"><stop offset="0" stop-color="#db2777" stop-opacity=".35"/><stop offset="1" stop-color="#db2777" stop-opacity="0"/></radialGradient>
-  <radialGradient id="neb3"><stop offset="0" stop-color="#0891b2" stop-opacity=".4"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/></radialGradient>
+    <stop offset="0" stop-color="#07090e"/><stop offset=".55" stop-color="#0d1119"/><stop offset="1" stop-color="#0f1724"/></linearGradient>
+  <radialGradient id="neb1"><stop offset="0" stop-color="#3b4a6b" stop-opacity=".32"/><stop offset="1" stop-color="#3b4a6b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="neb2"><stop offset="0" stop-color="#6b4f3a" stop-opacity=".22"/><stop offset="1" stop-color="#6b4f3a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="neb3"><stop offset="0" stop-color="#2c4a5a" stop-opacity=".28"/><stop offset="1" stop-color="#2c4a5a" stop-opacity="0"/></radialGradient>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="bigglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-  <linearGradient id="title" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#c4b5fd"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+  <linearGradient id="title" x1="0" x2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset=".65" stop-color="#e2e8f0"/><stop offset="1" stop-color="#d4b47a"/></linearGradient>
   <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
   <linearGradient id="hullV" x1="0" x2="1"><stop offset="0" stop-color="#64748b"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
   <linearGradient id="fire" x1="1" x2="0"><stop offset="0" stop-color="#fff7ae"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".75" stop-color="#f97316"/><stop offset="1" stop-color="#f43f5e" stop-opacity="0"/></linearGradient>
   <linearGradient id="fireV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7ae"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".75" stop-color="#f97316"/><stop offset="1" stop-color="#f43f5e" stop-opacity="0"/></linearGradient>
-  <linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9" stop-opacity="0"/><stop offset="1" stop-color="#67e8f9" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#cbd5e1" stop-opacity="0"/><stop offset="1" stop-color="#cbd5e1" stop-opacity=".4"/></linearGradient>
 </defs>
 <rect width="{W}" height="{H}" rx="14" fill="url(#space)"/>
 """
@@ -130,10 +130,10 @@ def stars(W, H, n, seed, avoid=None):
     for i in range(n):
         x, y = rnd.uniform(0, W), rnd.uniform(0, H)
         r = rnd.choice([.4, .5, .6, .7, .9, 1.1, 1.4])
-        op = rnd.uniform(.35, 1)
+        op = rnd.uniform(.25, .85)
         cls = ' class="tw"' if rnd.random() < .35 else ""
         delay = f' style="animation-delay:{rnd.uniform(0, 3):.2f}s;animation-duration:{rnd.uniform(2, 5):.1f}s"' if cls else ""
-        col = rnd.choice(["#ffffff", "#ffffff", "#ffffff", "#c7d2fe", "#a5f3fc", "#fbcfe8"])
+        col = rnd.choice(["#ffffff", "#f1f5f9", "#e2e8f0", "#fde9c7", "#dbe4f0"])
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{col}" opacity="{op:.2f}"{cls}{delay}/>')
         if r >= 1.4 and rnd.random() < .5:  # sparkle
             out.append(f'<path d="M{x-4:.1f} {y:.1f}H{x+4:.1f}M{x:.1f} {y-4:.1f}V{y+4:.1f}" stroke="#fff" stroke-width=".5" opacity=".6"{cls}{delay}/>')
@@ -158,10 +158,10 @@ def planet(pid, cx, cy, r, light, base, dark, bands=None, ring=None, ring_tilt=-
                  f'<path d="M{cx-rx} {cy} A{rx} {ry} 0 0 1 {cx+rx} {cy}" fill="none" stroke="url(#{pid}r)" stroke-width="{r*.14:.1f}"/>'
                  f'<path d="M{cx-rx*.8} {cy} A{rx*.8} {ry*.8} 0 0 1 {cx+rx*.8} {cy}" fill="none" stroke="url(#{pid}r)" stroke-width="{r*.05:.1f}" opacity=".7"/></g>')
     if atmo:
-        d.append(f'<circle cx="{cx}" cy="{cy}" r="{r*1.12:.1f}" fill="{atmo}" opacity=".35" filter="url(#bigglow)"/>')
+        d.append(f'<circle cx="{cx}" cy="{cy}" r="{r*1.08:.1f}" fill="{atmo}" opacity=".18" filter="url(#bigglow)"/>')
     d.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{pid}s)"/>')
     if bands:
-        d.append(f'<g clip-path="url(#{pid}c)" opacity=".55">')
+        d.append(f'<g clip-path="url(#{pid}c)" opacity=".4">')
         for off, h, col in bands:
             d.append(f'<ellipse cx="{cx}" cy="{cy + off*r:.1f}" rx="{r*1.2:.1f}" ry="{h*r:.1f}" fill="{col}"/>')
         d.append("</g>")
@@ -179,13 +179,13 @@ def rocket(scale=1.0):
     return f"""<g transform="scale({s})">
   <path class="flame" d="M-34 0 L-62 -7 Q-80 0 -62 7 Z" fill="url(#fire)"/>
   <path class="flame" d="M-34 0 L-50 -3.5 Q-58 0 -50 3.5 Z" fill="#fff7ae" style="animation-duration:.09s"/>
-  <path d="M-30 -9 L-40 -20 L-16 -9 Z" fill="#f43f5e"/><path d="M-30 9 L-40 20 L-16 9 Z" fill="#e11d48"/>
+  <path d="M-30 -9 L-40 -20 L-16 -9 Z" fill="#9f4a4f"/><path d="M-30 9 L-40 20 L-16 9 Z" fill="#8a3e43"/>
   <path d="M-34 -9 H14 Q34 -9 44 0 Q34 9 14 9 H-34 Z" fill="url(#hull)"/>
-  <path d="M22 -7.2 Q38 -6 44 0 Q38 6 22 7.2 Z" fill="#f43f5e"/>
+  <path d="M22 -7.2 Q38 -6 44 0 Q38 6 22 7.2 Z" fill="#9f4a4f"/>
   <rect x="-36" y="-7" width="5" height="14" rx="1.5" fill="#475569"/>
-  <circle cx="4" cy="0" r="4.6" fill="#0e7490" stroke="#e2e8f0" stroke-width="1.6"/>
-  <circle cx="5.4" cy="-1.4" r="1.4" fill="#a5f3fc"/>
-  <path d="M-22 0 H-2" stroke="#f43f5e" stroke-width="2"/>
+  <circle cx="4" cy="0" r="4.6" fill="#334155" stroke="#e2e8f0" stroke-width="1.6"/>
+  <circle cx="5.4" cy="-1.4" r="1.4" fill="#cbd5e1"/>
+  <path d="M-22 0 H-2" stroke="#9f4a4f" stroke-width="2"/>
 </g>"""
 
 
@@ -193,10 +193,10 @@ def rocket_up(x, y, w=34, h=120):
     """vertical rocket, nose up, top-left at x,y"""
     cx = x + w / 2
     return f"""<g>
-  <path d="M{cx} {y} Q{x+w+2} {y+30} {x+w} {y+46} H{x} Q{x-2} {y+30} {cx} {y} Z" fill="#f43f5e"/>
+  <path d="M{cx} {y} Q{x+w+2} {y+30} {x+w} {y+46} H{x} Q{x-2} {y+30} {cx} {y} Z" fill="#9f4a4f"/>
   <rect x="{x}" y="{y+44}" width="{w}" height="{h-44}" fill="url(#hullV)"/>
-  <path d="M{x} {y+h-30} L{x-16} {y+h+8} L{x} {y+h} Z" fill="#e11d48"/>
-  <path d="M{x+w} {y+h-30} L{x+w+16} {y+h+8} L{x+w} {y+h} Z" fill="#be123c"/>
+  <path d="M{x} {y+h-30} L{x-16} {y+h+8} L{x} {y+h} Z" fill="#8a3e43"/>
+  <path d="M{x+w} {y+h-30} L{x+w+16} {y+h+8} L{x+w} {y+h} Z" fill="#7a363b"/>
   <rect x="{x+6}" y="{y+h}" width="{w-12}" height="7" rx="2" fill="#475569"/>
   <path class="flameV" d="M{x+7} {y+h+7} L{cx} {y+h+52} L{x+w-7} {y+h+7} Z" fill="url(#fireV)"/>
   <path class="flameV" d="M{x+11} {y+h+7} L{cx} {y+h+30} L{x+w-11} {y+h+7} Z" fill="#fff7ae" style="animation-duration:.09s"/>
@@ -213,11 +213,11 @@ def hero(s):
     o.append(nebulae(W, H, [(700, 120, 330, 200, "neb1"), (180, 360, 300, 140, "neb2"), (520, 40, 260, 120, "neb3")]))
     o.append(stars(W, H, 170, 11))
     # distant small planet
-    o.append(planet("pm", 520, 70, 13, "#fde68a", "#f59e0b", "#7c2d12"))
+    o.append(planet("pm", 520, 70, 12, "#cbd5e1", "#64748b", "#1e293b"))
     # main planet
-    o.append(planet("pb", 735, 238, 104, "#c4b5fd", "#7c3aed", "#1e1b4b",
-                    bands=[(-.45, .08, "#ddd6fe"), (-.15, .05, "#4c1d95"), (.15, .1, "#a78bfa"), (.48, .06, "#312e81")],
-                    ring="#f0abfc", ring_tilt=-17, atmo="#a78bfa"))
+    o.append(planet("pb", 735, 238, 104, "#f1e3c6", "#b8996b", "#2b2118",
+                    bands=[(-.45, .07, "#e8d5b0"), (-.18, .05, "#8a6f4d"), (.12, .09, "#d6bf96"), (.46, .06, "#6e5639")],
+                    ring="#e7d8bb", ring_tilt=-17, atmo="#c8ad82"))
     # moon orbit
     o.append('<path id="moonorbit" d="M555 300 A190 60 -17 1 1 915 190 A190 60 -17 1 1 555 300" fill="none"/>')
     o.append('<g><circle r="9" fill="#e2e8f0"/><circle r="9" fill="#0f172a" opacity=".45" transform="translate(3 2)"/>'
@@ -230,14 +230,14 @@ def hero(s):
     o.append(f'<text x="52" y="92" class="mono fade" style="font-size:12px;fill:{CYAN}">◉ MISSION CONTROL · BANGALORE, INDIA</text>')
     o.append('<text x="48" y="160" class="fade" style="font-size:64px;font-weight:800;fill:url(#title);letter-spacing:-.01em;animation-delay:.15s">Aniket Ghosh</text>')
     o.append('<text x="52" y="200" class="fade" style="font-size:22px;font-weight:600;animation-delay:.3s">Senior Backend Engineer</text>')
-    o.append(f'<text x="52" y="228" class="fade" style="font-size:15px;fill:#a5b4fc;animation-delay:.45s">.NET · Azure · Distributed Systems · Infra as Code</text>')
+    o.append(f'<text x="52" y="228" class="fade" style="font-size:15px;fill:#9fb7d4;animation-delay:.45s">.NET · Azure · Distributed Systems · Infra as Code</text>')
     o.append(f'<text x="52" y="262" class="fade" style="font-size:14px;fill:#cbd5e1;font-style:italic;animation-delay:.6s">“I build backends that never fall out of orbit.”</text>')
     # pills
     def pill(x, y, w, txt, dot):
-        return (f'<g class="fade" style="animation-delay:.8s"><rect x="{x}" y="{y}" width="{w}" height="28" rx="14" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".18"/>'
+        return (f'<g class="fade" style="animation-delay:.8s"><rect x="{x}" y="{y}" width="{w}" height="28" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".14"/>'
                 f'<circle cx="{x+16}" cy="{y+14}" r="4.5" fill="{dot}"><animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/></circle>'
                 f'<text x="{x+28}" y="{y+18.5}" style="font-size:12.5px;font-weight:600">{txt}</text></g>')
-    o.append(pill(52, 288, 186, "Open to remote roles", "#4ade80"))
+    o.append(pill(52, 288, 186, "Open to remote roles", "#86b89a"))
     o.append(pill(248, 288, 226, "@ Bosch Global Software Tech", CYAN))
     o.append("</svg>")
     return "\n".join(o)
@@ -254,24 +254,24 @@ def stats_sheet(s):
 
     cx, cy = 270, 250
     years = datetime.now(timezone.utc).year - int(s["created"][:4])
-    items = [("REPOS", s["repos"], "#67e8f9", 7), ("COMMITS", s["commits"], "#f472b6", 9),
-             ("CONTRIB · 12 MO", s["year_total"], "#fcd34d", 8), ("LANGUAGES", len(s["langs"]), "#a78bfa", 10),
-             ("YEARS IN ORBIT", years, "#4ade80", 8)]
+    items = [("REPOS", s["repos"], "#9fb7d4", 7), ("COMMITS", s["commits"], "#c9a0a8", 9),
+             ("CONTRIB · 12 MO", s["year_total"], "#d4b47a", 8), ("LANGUAGES", len(s["langs"]), "#a9a3c9", 10),
+             ("YEARS IN ORBIT", years, "#93b5a0", 8)]
     if s["stars"]:
-        items.insert(2, ("STARS", s["stars"], "#fde68a", 7))
+        items.insert(2, ("STARS", s["stars"], "#e7d8bb", 7))
     n = len(items)
     radii = [(78 + i * 40, (78 + i * 40) * .4) for i in range(n)]
     # sun
-    o.append(f'<circle cx="{cx}" cy="{cy}" r="44" fill="#fbbf24" opacity=".45" filter="url(#bigglow)"/>')
-    o.append(planet("sun", cx, cy, 30, "#fff7ae", "#fbbf24", "#c2410c"))
-    o.append(f'<text x="{cx}" y="{cy+4}" text-anchor="middle" class="mono" style="font-size:9.5px;font-weight:700;fill:#451a03;letter-spacing:.06em">ketu98</text>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="42" fill="#d4b47a" opacity=".25" filter="url(#bigglow)"/>')
+    o.append(planet("sun", cx, cy, 30, "#fbf1dc", "#d4b47a", "#7a5a2e"))
+    o.append(f'<text x="{cx}" y="{cy+4}" text-anchor="middle" class="mono" style="font-size:9.5px;font-weight:700;fill:#2b1d0c;letter-spacing:.06em">ketu98</text>')
     rnd = random.Random(5)
     for i, ((rx, ry), (label, val, col, pr)) in enumerate(zip(radii, items)):
-        o.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry:.1f}" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-dasharray="{"3 5" if i % 2 else "0"}"/>')
+        o.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry:.1f}" fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-dasharray="{"3 5" if i % 2 else "0"}"/>')
         start = (i * .29 + .1) % 1
         dur = 40 + i * 18
         p = f"M{cx+rx} {cy} A{rx} {ry:.1f} 0 1 1 {cx-rx} {cy} A{rx} {ry:.1f} 0 1 1 {cx+rx} {cy}"
-        o.append(f'<g><circle r="{pr+6}" fill="{col}" opacity=".25" filter="url(#bigglow)"/><circle r="{pr}" fill="{col}"/>'
+        o.append(f'<g><circle r="{pr+5}" fill="{col}" opacity=".12" filter="url(#bigglow)"/><circle r="{pr}" fill="{col}"/>'
                  f'<circle r="{pr}" fill="#000" opacity=".35" transform="translate({pr*.35:.1f} {pr*.3:.1f}) scale(.85)"/>'
                  f'<text y="{-pr-16}" text-anchor="middle" style="font-size:19px;font-weight:800;fill:{col};paint-order:stroke;stroke:#0b0820;stroke-width:4px">{val:,}</text>'
                  f'<text y="{-pr-5}" text-anchor="middle" class="mono" style="font-size:8px;fill:#cbd5e1;paint-order:stroke;stroke:#0b0820;stroke-width:3px">{label}</text>'
@@ -295,6 +295,7 @@ def stats_sheet(s):
     mids = []
     for name, size, col in rows:
         h = seg_h * size / total
+        col = mute(col)
         o.append(f'<rect x="{rx0+7}" y="{yy:.1f}" width="{rw-14}" height="{h:.1f}" fill="{col}"/>'
                  f'<rect x="{rx0+7}" y="{yy:.1f}" width="{(rw-14)*.35:.1f}" height="{h:.1f}" fill="#fff" opacity=".18"/>')
         mids.append((yy + h / 2, name, 100 * size / total, col))
@@ -317,19 +318,26 @@ def stats_sheet(s):
 
 # ───────────────────────────── MISSIONS ─────────────────────────────
 MISSIONS = [
-    ("1", "FACEIFY", "Photo in, living ASCII portrait out. The eyes follow your cursor, and it all runs in your browser.",
-     ["JavaScript", "Canvas", "On-device ML"],
-     dict(light="#fbcfe8", base="#db2777", dark="#4a044e", bands=[(-.3, .07, "#f9a8d4"), (.25, .09, "#831843")], ring="#f9a8d4", atmo="#f472b6")),
+    ("1", "WORKFLOW ENGINE", "Approval routing engine: parallel and sequential multi-level approvals over versioned REST APIs.",
+     [".NET 9", "ASP.NET Core", "MediatR"],
+     dict(light="#e2e8f0", base="#7b8a9c", dark="#1b222c", bands=[(-.35, .06, "#cbd5e1"), (.2, .08, "#4b5563")],
+          ring="#cbd5e1"), 0),
     ("2", "RESEARCH-ENGINE", "Topic in, journal-style paper out. It pulls the data, reads the papers and runs the stats.",
      ["Python", "OpenAlex", "Econometrics"],
-     dict(light="#fef3c7", base="#d97706", dark="#451a03", bands=[(-.5, .07, "#fde68a"), (-.2, .06, "#92400e"), (.1, .09, "#fbbf24"), (.45, .07, "#78350f")])),
-    ("3", "HAZARD WATCH", "Early warning for the Darjeeling hills: landslide, flood and quake risk on a live 3D map.",
-     ["3D terrain", "Hazard data", "Alerts"],
-     dict(light="#a5f3fc", base="#0284c7", dark="#082f49", bands=[(-.35, .14, "#16a34a"), (.2, .1, "#15803d"), (-.05, .04, "#f8fafc")], atmo="#38bdf8")),
+     dict(light="#efe0c4", base="#b08a5a", dark="#2e2114", bands=[(-.5, .07, "#e3cfa8"), (-.2, .06, "#7a5a36"), (.1, .09, "#cfb085"), (.45, .07, "#5c4329")]), 0),
+    ("3", "INDIA IN NUMBERS", "India explained in sourced numbers: daily facts, tech deep-dives and free exam prep.",
+     ["Data stories", "Daily", "Exam prep"],
+     dict(light="#f0c9a8", base="#b4673f", dark="#2e140b", bands=[(-.3, .08, "#d99a72"), (.15, .06, "#7a3b22"), (.42, .05, "#e5b48e")], atmo="#b4673f"), 0),
     ("4", "SOHOGI SPACE", "A space-learning platform: live 3D solar system, tonight's sky and real-time satellite tracking.",
      ["FastAPI", "Three.js", "D3"],
-     dict(light="#ddd6fe", base="#6d28d9", dark="#1e1b4b", bands=[(-.4, .06, "#c4b5fd"), (.3, .08, "#4c1d95")], atmo="#a78bfa")),
+     dict(light="#c9d6ea", base="#46608a", dark="#0e1626", bands=[(-.4, .06, "#9fb3d1"), (.3, .08, "#2c3e5e")], atmo="#46608a"), 2),
 ]
+
+
+def mute(hexcol, k=.45, toward=(100, 110, 125)):
+    h = hexcol.lstrip("#")
+    r, g, b = (int(h[i:i+2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % tuple(int(c + (t - c) * k) for c, t in zip((r, g, b), toward))
 
 
 def wrap(text, width):
@@ -343,16 +351,16 @@ def wrap(text, width):
     return lines + [cur]
 
 
-def mission_card(num, name, desc, chips, p):
+def mission_card(num, name, desc, chips, p, moons=0):
     W, H = 440, 220
     o = [head(W, H)]
     o.append(nebulae(W, H, [(90, 110, 160, 130, "neb1"), (380, 200, 160, 90, "neb3")]))
     o.append(stars(W, H, 55, int(num) * 7))
-    o.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".14"/>')
+    o.append(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".1"/>')
     o.append(f'<g class="bob" style="animation-duration:{4+int(num)*.6:.1f}s">{planet(f"m{num}", 92, 112, 50, **p)}</g>')
-    if num == "4":
-        for r, dur in [(72, 7), (88, 11)]:
-            o.append(f'<g><circle r="4" fill="#e2e8f0"/><animateMotion dur="{dur}s" repeatCount="indefinite" path="M{92+r} 112 A{r} {r*.35:.1f} -15 1 1 {92-r} 112 A{r} {r*.35:.1f} -15 1 1 {92+r} 112"/></g>')
+    if moons:
+        for r, dur in [(72, 7), (88, 11)][:moons]:
+            o.append(f'<g><circle r="3.5" fill="#cbd5e1"/><animateMotion dur="{dur}s" repeatCount="indefinite" path="M{92+r} 112 A{r} {r*.35:.1f} -15 1 1 {92-r} 112 A{r} {r*.35:.1f} -15 1 1 {92+r} 112"/></g>')
     x = 186
     o.append(f'<text x="{x}" y="46" class="mono" style="font-size:10px;fill:{CYAN}">MISSION 0{num}</text>')
     o.append(f'<text x="{x}" y="74" style="font-size:22px;font-weight:800;fill:url(#title)">{escape(name)}</text>')
@@ -395,9 +403,9 @@ def starmap(s):
             else:
                 t = math.sqrt(c / mx)
                 r = 2 + 3.6 * t
-                col = CYAN if t < .35 else (VIOLET if t < .7 else PINK)
+                col = CYAN if t < .35 else ("#cbd5e1" if t < .7 else GOLD)
                 tw = f' class="tw" style="animation-delay:{rnd.uniform(0,3):.2f}s"' if rnd.random() < .5 else ""
-                o.append(f'<g{tw}><circle cx="{x:.1f}" cy="{y:.1f}" r="{r*2.2:.1f}" fill="{col}" opacity=".18"/>'
+                o.append(f'<g{tw}><circle cx="{x:.1f}" cy="{y:.1f}" r="{r*2:.1f}" fill="{col}" opacity=".1"/>'
                          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{col}" filter="url(#glow)"/>'
                          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r*.4:.1f}" fill="#fff"/></g>')
         dd = date.fromisoformat(wk[0][0])
@@ -412,7 +420,7 @@ def starmap(s):
     # legend
     ly = H - 30
     o.append(f'<text x="36" y="{ly+4}" class="mono" style="font-size:9px;fill:#94a3b8">LESS</text>')
-    for i, (r, col) in enumerate([(1.1, "#94a3b8"), (2.6, CYAN), (3.8, VIOLET), (5, PINK)]):
+    for i, (r, col) in enumerate([(1.1, "#94a3b8"), (2.6, CYAN), (3.8, "#cbd5e1"), (5, GOLD)]):
         o.append(f'<circle cx="{80 + i*20}" cy="{ly}" r="{r}" fill="{col}" opacity="{.35 if i == 0 else 1}" filter="url(#glow)"/>')
     o.append(f'<text x="{80+4*20}" y="{ly+4}" class="mono" style="font-size:9px;fill:#94a3b8">MORE</text>')
     o.append(f'<text x="{W-36}" y="{ly+4}" text-anchor="end" class="mono" style="font-size:9px;fill:#64748b">REDRAWN DAILY BY GITHUB ACTIONS</text>')
@@ -425,8 +433,8 @@ def main():
     s = sample() if ("--sample" in sys.argv or not token) else fetch(token)
     os.makedirs(ASSETS, exist_ok=True)
     out = {"space-hero.svg": hero(s), "space-stats.svg": stats_sheet(s), "space-starmap.svg": starmap(s)}
-    for num, name, desc, chips, p in MISSIONS:
-        out[f"space-mission-{num}.svg"] = mission_card(num, name, desc, chips, p)
+    for num, name, desc, chips, p, moons in MISSIONS:
+        out[f"space-mission-{num}.svg"] = mission_card(num, name, desc, chips, p, moons)
     for fn, svg in out.items():
         with open(os.path.join(ASSETS, fn), "w", encoding="utf-8") as f:
             f.write(svg)
