@@ -259,12 +259,13 @@ def spec_sheet(s):
     o.append(f'<line x1="470" y1="70" x2="470" y2="{H-24}" class="lf dash"/>')
     o.append(f'<text x="{x0}" y="{y0}" class="t11 b">TABLE 1 · PERFORMANCE DATA</text>')
     since = s["created"][:4]
-    rows = [("PUBLIC REPOSITORIES", f'{s["repos"]:,}', "EA"),
-            ("STARS EARNED", f'{s["stars"]:,}', "EA"),
-            ("COMMITS, ALL TIME", f'{s["commits"]:,}', "EA"),
-            ("CONTRIBUTIONS, 12 MO", f'{s["year_total"]:,}', "EA"),
-            ("FOLLOWERS", f'{s["followers"]:,}', "EA"),
-            ("ON GITHUB SINCE", since, "YR")]
+    rows = [("PUBLIC REPOSITORIES", s["repos"], "EA"),
+            ("COMMITS, ALL TIME", s["commits"], "EA"),
+            ("CONTRIBUTIONS, 12 MO", s["year_total"], "EA"),
+            ("LANGUAGES IN USE", len(s["langs"]), "EA"),
+            ("STARS EARNED", s["stars"], "EA"),
+            ("FOLLOWERS", s["followers"], "EA")]
+    rows = [(k, f"{v:,}", u) for k, v, u in rows if v] + [("ON GITHUB SINCE", since, "YR")]
     ty = y0 + 10
     o.append(f'<rect x="{x0}" y="{ty}" width="390" height="{18 + 20*len(rows)}" class="ln"/>')
     o.append(f'<rect x="{x0}" y="{ty}" width="390" height="18" fill="#ffffff" fill-opacity=".06"/>')
@@ -288,7 +289,8 @@ def spec_sheet(s):
         yy = gy + 18 + i * 21
         pct = 100 * size / total
         bw = 230
-        o.append(f'<text x="{x0}" y="{yy+8}" class="t10">{escape(name.upper())}</text>')
+        short = {"Jupyter Notebook": "JUPYTER", "JavaScript": "JAVASCRIPT", "TypeScript": "TYPESCRIPT"}.get(name, name.upper())[:12]
+        o.append(f'<text x="{x0}" y="{yy+8}" class="t10">{escape(short)}</text>')
         o.append(f'<rect x="{x0+100}" y="{yy}" width="{bw}" height="10" class="lf"/>')
         o.append(f'<rect x="{x0+100}" y="{yy}" width="{bw*pct/100:.1f}" height="10" fill="url(#{"hatchA" if i == 0 else "hatch"})">'
                  f'<animate attributeName="width" from="0" to="{bw*pct/100:.1f}" dur="1.4s" begin="{.2+i*.15:.2f}s" fill="freeze"/></rect>')
