@@ -332,7 +332,7 @@ def stats_sheet(s):
     shift = max(0, ly[-1] - (ry0 + rh + 10)) if ly else 0
     ly = [y - shift for y in ly]
     for (my, name, (nrepos, pct), col), lyy in zip(mids, ly):
-        sub = f"{pct:.0f}% · " + ("primary stack" if name == PRIMARY_STACK else f"{nrepos} repo{'s' if nrepos != 1 else ''}")
+        sub = f"{pct:.0f}% · {nrepos} repo{'s' if nrepos != 1 else ''}"
         o.append(f'<path d="M{rx0+rw+4} {my:.1f} C{rx0+rw+30} {my:.1f} {rx0+rw+30} {lyy:.1f} {rx0+rw+50} {lyy:.1f}" fill="none" stroke="{col}" stroke-opacity=".7"/>'
                  f'<circle cx="{rx0+rw+52}" cy="{lyy:.1f}" r="3" fill="{col}"/>'
                  f'<text x="{rx0+rw+62}" y="{lyy+1:.1f}" style="font-size:14px;font-weight:700">{escape(name)}</text>'
