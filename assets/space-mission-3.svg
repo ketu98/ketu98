@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220">
+<style>
+  text{font-family:'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif;fill:#e2e8f0}
+  .mono{font-family:'JetBrains Mono',Consolas,'DejaVu Sans Mono',monospace;letter-spacing:.12em}
+  .tw{animation:tw 3s ease-in-out infinite} @keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+  .flame{transform-box:fill-box;transform-origin:100% 50%;animation:fl .12s ease-in-out infinite alternate}
+  @keyframes fl{from{transform:scaleX(.75)}to{transform:scaleX(1.15)}}
+  .flameV{transform-box:fill-box;transform-origin:50% 0%;animation:flv .12s ease-in-out infinite alternate}
+  @keyframes flv{from{transform:scaleY(.75)}to{transform:scaleY(1.2)}}
+  .bob{animation:bob 4s ease-in-out infinite} @keyframes bob{50%{transform:translateY(-6px)}}
+  .fade{opacity:0;animation:fade .9s ease-out forwards} @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  
+</style>
+<defs>
+  <linearGradient id="space" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#05030f"/><stop offset=".55" stop-color="#0d0b2b"/><stop offset="1" stop-color="#071a33"/></linearGradient>
+  <radialGradient id="neb1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+  <radialGradient id="neb2"><stop offset="0" stop-color="#db2777" stop-opacity=".35"/><stop offset="1" stop-color="#db2777" stop-opacity="0"/></radialGradient>
+  <radialGradient id="neb3"><stop offset="0" stop-color="#0891b2" stop-opacity=".4"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="bigglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="title" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#c4b5fd"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+  <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+  <linearGradient id="hullV" x1="0" x2="1"><stop offset="0" stop-color="#64748b"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+  <linearGradient id="fire" x1="1" x2="0"><stop offset="0" stop-color="#fff7ae"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".75" stop-color="#f97316"/><stop offset="1" stop-color="#f43f5e" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fireV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7ae"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".75" stop-color="#f97316"/><stop offset="1" stop-color="#f43f5e" stop-opacity="0"/></linearGradient>
+  <linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9" stop-opacity="0"/><stop offset="1" stop-color="#67e8f9" stop-opacity=".55"/></linearGradient>
+</defs>
+<rect width="440" height="220" rx="14" fill="url(#space)"/>
+
+<ellipse cx="90" cy="110" rx="160" ry="130" fill="url(#neb1)"/><ellipse cx="380" cy="200" rx="160" ry="90" fill="url(#neb3)"/>
+<circle cx="72.6" cy="151.7" r="1.1" fill="#c7d2fe" opacity="0.53"/>
+<circle cx="355.5" cy="112.7" r="0.9" fill="#ffffff" opacity="0.69"/>
+<circle cx="163.3" cy="128.8" r="0.4" fill="#ffffff" opacity="0.44"/>
+<circle cx="305.3" cy="96.1" r="1.1" fill="#c7d2fe" opacity="0.85"/>
+<circle cx="15.0" cy="72.4" r="0.7" fill="#ffffff" opacity="0.80"/>
+<circle cx="10.2" cy="163.0" r="0.4" fill="#c7d2fe" opacity="0.43"/>
+<circle cx="70.9" cy="160.3" r="0.7" fill="#ffffff" opacity="0.67" class="tw" style="animation-delay:0.11s;animation-duration:4.6s"/>
+<circle cx="32.8" cy="43.4" r="1.1" fill="#a5f3fc" opacity="0.98"/>
+<circle cx="435.1" cy="15.6" r="0.9" fill="#ffffff" opacity="0.66"/>
+<circle cx="150.1" cy="32.2" r="0.9" fill="#c7d2fe" opacity="0.62"/>
+<circle cx="220.6" cy="69.9" r="0.7" fill="#c7d2fe" opacity="0.60" class="tw" style="animation-delay:0.28s;animation-duration:4.2s"/>
+<circle cx="1.2" cy="15.4" r="0.9" fill="#a5f3fc" opacity="0.84" class="tw" style="animation-delay:1.83s;animation-duration:3.7s"/>
+<circle cx="49.6" cy="147.3" r="1.1" fill="#ffffff" opacity="0.58"/>
+<circle cx="335.2" cy="204.5" r="0.5" fill="#ffffff" opacity="0.42" class="tw" style="animation-delay:2.44s;animation-duration:4.3s"/>
+<circle cx="70.3" cy="8.1" r="0.9" fill="#c7d2fe" opacity="0.93"/>
+<circle cx="403.8" cy="35.9" r="1.1" fill="#c7d2fe" opacity="0.73"/>
+<circle cx="222.7" cy="146.7" r="0.5" fill="#c7d2fe" opacity="0.46" class="tw" style="animation-delay:2.42s;animation-duration:4.3s"/>
+<circle cx="25.3" cy="63.4" r="1.4" fill="#ffffff" opacity="0.52" class="tw" style="animation-delay:1.26s;animation-duration:2.5s"/>
+<circle cx="284.0" cy="32.1" r="0.5" fill="#ffffff" opacity="0.83"/>
+<circle cx="61.4" cy="143.1" r="1.1" fill="#ffffff" opacity="0.66"/>
+<circle cx="349.9" cy="193.9" r="0.9" fill="#c7d2fe" opacity="0.85"/>
+<circle cx="135.5" cy="117.6" r="0.6" fill="#c7d2fe" opacity="0.44"/>
+<circle cx="301.5" cy="209.9" r="0.4" fill="#c7d2fe" opacity="0.52" class="tw" style="animation-delay:0.75s;animation-duration:4.9s"/>
+<circle cx="113.2" cy="89.2" r="1.4" fill="#ffffff" opacity="0.94" class="tw" style="animation-delay:0.28s;animation-duration:2.3s"/>
+<circle cx="345.9" cy="15.8" r="0.4" fill="#c7d2fe" opacity="0.78" class="tw" style="animation-delay:1.62s;animation-duration:3.0s"/>
+<circle cx="390.7" cy="136.7" r="0.5" fill="#fbcfe8" opacity="0.47"/>
+<circle cx="327.4" cy="166.6" r="0.9" fill="#ffffff" opacity="0.81"/>
+<circle cx="347.9" cy="1.7" r="0.7" fill="#a5f3fc" opacity="0.91"/>
+<circle cx="77.1" cy="156.5" r="0.6" fill="#fbcfe8" opacity="0.98"/>
+<circle cx="18.4" cy="85.6" r="0.6" fill="#a5f3fc" opacity="0.82"/>
+<circle cx="353.4" cy="107.8" r="0.9" fill="#a5f3fc" opacity="0.41"/>
+<circle cx="261.7" cy="71.3" r="0.9" fill="#a5f3fc" opacity="0.55"/>
+<circle cx="333.4" cy="41.7" r="0.9" fill="#ffffff" opacity="0.88"/>
+<circle cx="28.7" cy="144.8" r="0.7" fill="#c7d2fe" opacity="0.42" class="tw" style="animation-delay:0.22s;animation-duration:4.4s"/>
+<circle cx="222.2" cy="208.4" r="1.1" fill="#a5f3fc" opacity="0.77"/>
+<circle cx="225.7" cy="192.6" r="0.4" fill="#fbcfe8" opacity="0.50" class="tw" style="animation-delay:1.30s;animation-duration:2.7s"/>
+<circle cx="259.3" cy="89.0" r="0.7" fill="#fbcfe8" opacity="0.65" class="tw" style="animation-delay:1.16s;animation-duration:3.5s"/>
+<circle cx="402.5" cy="144.0" r="0.4" fill="#fbcfe8" opacity="0.66"/>
+<circle cx="266.0" cy="47.5" r="0.7" fill="#fbcfe8" opacity="0.76"/>
+<circle cx="321.7" cy="133.2" r="1.4" fill="#a5f3fc" opacity="0.79" class="tw" style="animation-delay:2.75s;animation-duration:3.2s"/>
+<path d="M317.7 133.2H325.7M321.7 129.2V137.2" stroke="#fff" stroke-width=".5" opacity=".6" class="tw" style="animation-delay:2.75s;animation-duration:3.2s"/>
+<circle cx="230.7" cy="156.5" r="0.4" fill="#ffffff" opacity="0.46" class="tw" style="animation-delay:2.63s;animation-duration:4.1s"/>
+<circle cx="243.4" cy="17.5" r="0.6" fill="#fbcfe8" opacity="0.75"/>
+<circle cx="203.4" cy="23.8" r="0.5" fill="#fbcfe8" opacity="0.81" class="tw" style="animation-delay:1.01s;animation-duration:3.9s"/>
+<circle cx="83.1" cy="18.0" r="0.4" fill="#fbcfe8" opacity="0.56" class="tw" style="animation-delay:2.54s;animation-duration:2.5s"/>
+<circle cx="223.1" cy="52.4" r="1.1" fill="#c7d2fe" opacity="0.53"/>
+<circle cx="205.5" cy="96.1" r="0.9" fill="#fbcfe8" opacity="0.78"/>
+<circle cx="169.2" cy="59.9" r="0.5" fill="#fbcfe8" opacity="0.98" class="tw" style="animation-delay:1.05s;animation-duration:3.9s"/>
+<circle cx="161.8" cy="16.5" r="0.9" fill="#fbcfe8" opacity="0.38"/>
+<circle cx="197.8" cy="218.0" r="0.9" fill="#ffffff" opacity="0.45"/>
+<circle cx="199.8" cy="196.8" r="0.6" fill="#c7d2fe" opacity="0.46"/>
+<circle cx="232.9" cy="10.8" r="0.5" fill="#ffffff" opacity="0.62"/>
+<circle cx="99.1" cy="176.5" r="1.4" fill="#ffffff" opacity="0.73"/>
+<circle cx="32.1" cy="95.9" r="1.4" fill="#ffffff" opacity="0.84"/>
+<path d="M28.1 95.9H36.1M32.1 91.9V99.9" stroke="#fff" stroke-width=".5" opacity=".6"/>
+<circle cx="218.8" cy="115.8" r="0.9" fill="#fbcfe8" opacity="0.75"/>
+<circle cx="148.7" cy="59.3" r="0.6" fill="#ffffff" opacity="0.54"/>
+<rect x=".5" y=".5" width="439" height="219" rx="14" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+<g class="bob" style="animation-duration:5.8s"><defs>
+  <radialGradient id="m3s" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#a5f3fc"/><stop offset=".5" stop-color="#0284c7"/><stop offset="1" stop-color="#082f49"/></radialGradient>
+  <radialGradient id="m3t" cx=".3" cy=".28" r=".95"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+  <clipPath id="m3c"><circle cx="92" cy="112" r="50"/></clipPath>
+  <linearGradient id="m3r" x1="0" x2="1"><stop offset="0" stop-color="#a5f3fc" stop-opacity=".1"/><stop offset=".5" stop-color="#a5f3fc" stop-opacity=".9"/><stop offset="1" stop-color="#a5f3fc" stop-opacity=".15"/></linearGradient>
+</defs>
+<circle cx="92" cy="112" r="56.0" fill="#38bdf8" opacity=".35" filter="url(#bigglow)"/>
+<circle cx="92" cy="112" r="50" fill="url(#m3s)"/>
+<g clip-path="url(#m3c)" opacity=".55">
+<ellipse cx="92" cy="94.5" rx="60.0" ry="7.0" fill="#16a34a"/>
+<ellipse cx="92" cy="122.0" rx="60.0" ry="5.0" fill="#15803d"/>
+<ellipse cx="92" cy="109.5" rx="60.0" ry="2.0" fill="#f8fafc"/>
+</g>
+<circle cx="92" cy="112" r="50" fill="url(#m3t)"/></g>
+<text x="186" y="46" class="mono" style="font-size:10px;fill:#67e8f9">MISSION 03</text>
+<text x="186" y="74" style="font-size:22px;font-weight:800;fill:url(#title)">HAZARD WATCH</text>
+<text x="186" y="100" style="font-size:13px;fill:#cbd5e1">Early warning for the Darjeeling</text>
+<text x="186" y="118" style="font-size:13px;fill:#cbd5e1">hills: landslide, flood and quake</text>
+<text x="186" y="136" style="font-size:13px;fill:#cbd5e1">risk on a live 3D map.</text>
+<rect x="186" y="168" width="81" height="22" rx="11" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".2"/><text x="226.5" y="183" text-anchor="middle" style="font-size:11px;font-weight:600;fill:#e2e8f0">3D terrain</text>
+<rect x="273.0" y="168" width="87" height="22" rx="11" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".2"/><text x="316.6" y="183" text-anchor="middle" style="font-size:11px;font-weight:600;fill:#e2e8f0">Hazard data</text>
+<rect x="366.3" y="168" width="56" height="22" rx="11" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".2"/><text x="394.2" y="183" text-anchor="middle" style="font-size:11px;font-weight:600;fill:#e2e8f0">Alerts</text>
+<text x="422" y="208" text-anchor="end" class="mono" style="font-size:8.5px;fill:#64748b">LAUNCH ↗</text>
+</svg>
