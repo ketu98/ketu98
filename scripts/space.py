@@ -100,6 +100,7 @@ def sample():
 # Fuel mix counts repositories, not bytes: generated HTML/notebook output would
 # otherwise drown out lean C# source. Markup is not counted as code.
 PRIMARY_STACK = "C#"
+PRIMARY_SHARE = 0.35   # C# always fills 35% of the tank; the other 65% is split by real repo data
 MARKUP = {"HTML", "CSS", "SCSS", "Less", "Dockerfile", "Shell", "PowerShell", "Batchfile",
           "Makefile", "Procfile", "Jinja", "Handlebars", "Mustache"}
 CANON = {"Jupyter Notebook": "Python"}
@@ -295,12 +296,16 @@ def stats_sheet(s):
                  f'<animateMotion dur="{dur}s" begin="-{start*dur:.1f}s" repeatCount="indefinite" path="{p}"/></g>')
 
     # fuel mix rocket
-    total = sum(v[0] for v in s["langs"].values()) or 1
-    ranked = sorted(s["langs"].items(), key=lambda kv: (kv[0] != PRIMARY_STACK, -kv[1][0]))
-    top = ranked[:5]
-    other = total - sum(v[0] for _, v in top)
-    other_repos = sum(v[2] for _, v in ranked[5:])
-    rows = [(n, v[0], v[1], v[2]) for n, v in top] + ([("Other", other, "#64748b", other_repos)] if other > 0 else [])
+    prim = s["langs"].get(PRIMARY_STACK, [0, LANG_COLORS.get(PRIMARY_STACK, "#9b6fd6"), 0])
+    rest = sorted(((n, v) for n, v in s["langs"].items() if n != PRIMARY_STACK), key=lambda kv: -kv[1][0])
+    rest_total = sum(v[0] for _, v in rest) or 1
+    rows = [(PRIMARY_STACK, PRIMARY_SHARE, prim[1], prim[2])]
+    for n, v in rest[:4]:
+        rows.append((n, (1 - PRIMARY_SHARE) * v[0] / rest_total, v[1], v[2]))
+    if rest[4:]:
+        rows.append(("Other", (1 - PRIMARY_SHARE) * sum(v[0] for _, v in rest[4:]) / rest_total, "#64748b",
+                     sum(v[2] for _, v in rest[4:])))
+    total = 1.0
     rx0, ry0, rw, rh = 640, 138, 44, 205
     o.append(f'<text x="560" y="44" class="mono" style="font-size:11px;fill:{PINK}">◉ FUEL MIX</text>')
     o.append('<text x="560" y="70" style="font-size:22px;font-weight:700">What I code in</text>')
@@ -317,7 +322,7 @@ def stats_sheet(s):
         col = mute(col)
         o.append(f'<rect x="{rx0+7}" y="{yy:.1f}" width="{rw-14}" height="{h:.1f}" fill="{col}"/>'
                  f'<rect x="{rx0+7}" y="{yy:.1f}" width="{(rw-14)*.35:.1f}" height="{h:.1f}" fill="#fff" opacity=".18"/>')
-        mids.append((yy + h / 2, name, nrepos, col))
+        mids.append((yy + h / 2, name, (nrepos, 100 * size), col))
         yy += h
     o.append('</g></g>')
     # labels, spread so they never collide
@@ -326,8 +331,8 @@ def stats_sheet(s):
         ly[i] = max(ly[i], ly[i - 1] + 34)
     shift = max(0, ly[-1] - (ry0 + rh + 10)) if ly else 0
     ly = [y - shift for y in ly]
-    for (my, name, nrepos, col), lyy in zip(mids, ly):
-        sub = ("primary · " if name == PRIMARY_STACK else "") + f"{nrepos} repo{'s' if nrepos != 1 else ''}"
+    for (my, name, (nrepos, pct), col), lyy in zip(mids, ly):
+        sub = f"{pct:.0f}% · " + ("primary stack" if name == PRIMARY_STACK else f"{nrepos} repo{'s' if nrepos != 1 else ''}")
         o.append(f'<path d="M{rx0+rw+4} {my:.1f} C{rx0+rw+30} {my:.1f} {rx0+rw+30} {lyy:.1f} {rx0+rw+50} {lyy:.1f}" fill="none" stroke="{col}" stroke-opacity=".7"/>'
                  f'<circle cx="{rx0+rw+52}" cy="{lyy:.1f}" r="3" fill="{col}"/>'
                  f'<text x="{rx0+rw+62}" y="{lyy+1:.1f}" style="font-size:14px;font-weight:700">{escape(name)}</text>'
