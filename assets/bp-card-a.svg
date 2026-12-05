@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" width="440" height="210">
+<style>
+  text{font-family:'JetBrains Mono','SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace;fill:#e8f1ff;letter-spacing:.06em}
+  .t7{font-size:7.5px;fill:#9fb8e0;letter-spacing:.14em}
+  .t9{font-size:9px} .t10{font-size:10px} .t11{font-size:11px} .t12{font-size:12px}
+  .t13{font-size:13px} .t16{font-size:16px;font-weight:700} .t20{font-size:20px;font-weight:700}
+  .f{fill:#9fb8e0} .a{fill:#ffd166} .r{fill:#ff8a80} .b{font-weight:700}
+  .ln{fill:none;stroke:#e8f1ff;stroke-width:1.2} .lf{fill:none;stroke:#9fb8e0;stroke-width:.8}
+  .dash{stroke-dasharray:4 3}
+  
+</style><defs>
+  <pattern id="g1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width=".6"/></pattern>
+  <pattern id="g5" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width=".8"/></pattern>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#e8f1ff" stroke-width="1.4" stroke-opacity=".85"/></pattern>
+  <pattern id="hatchA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ffd166" stroke-width="1.6"/></pattern>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#e8f1ff"/></marker>
+  <marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#ff8a80"/></marker>
+  <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+</defs>
+<rect width="440" height="210" rx="6" fill="#0b3270"/><rect width="440" height="210" fill="url(#g1)"/><rect width="440" height="210" fill="url(#g5)"/>
+<rect x="6" y="6" width="428" height="198" class="ln"/>
+<circle cx="80" cy="108" r="66" class="lf dash"/>
+<text x="80" y="28" text-anchor="middle" class="t7">DETAIL A · SCALE 2:1</text>
+<clipPath id="fc"><ellipse cx="80" cy="110" rx="44" ry="52"/></clipPath><g clip-path="url(#fc)"><text x="80" y="64" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">  .:-=+*#%@@%#*+=-:.  </text><text x="80" y="72" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">:=+*#%@@@@@@@@%#*+=:</text><text x="80" y="80" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">=*#%@@@#*++*#@@@%#*=</text><text x="80" y="88" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">+#@@#*+=-::-=+*#@@#+</text><text x="80" y="96" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">*%@%*=:@@::@@:=*%@%*</text><text x="80" y="104" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">#@@#+-:........:-+#@</text><text x="80" y="112" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">#@@*=:.  -==-  .:=*@</text><text x="80" y="120" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">*@@#=:. .-==-. .:=#@</text><text x="80" y="128" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">+%@%*=:.:+**+:.:=*%@</text><text x="80" y="136" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">=#@@%*+=-====-=+*%@@</text><text x="80" y="144" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">:+#%@@%#*++++*#%@@%#</text><text x="80" y="152" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0"> :=*#%@@@@@@@@%#*=: </text><text x="80" y="160" text-anchor="middle" class="f" style="font-size:7.5px;letter-spacing:0">   .-=+*####*+=-.   </text></g><ellipse cx="80" cy="110" rx="44" ry="52" class="ln"/><circle cx="66" cy="102" r="3" fill="#ffd166"><animate attributeName="cx" values="63;69;63" dur="3s" repeatCount="indefinite"/></circle><circle cx="94" cy="102" r="3" fill="#ffd166"><animate attributeName="cx" values="91;97;91" dur="3s" repeatCount="indefinite"/></circle>
+<line x1="160" y1="20" x2="160" y2="190" class="lf"/>
+<text x="176" y="40" class="t7">DETAIL A</text>
+<text x="176" y="62" class="t16">FACEIFY</text>
+<line x1="176" y1="72" x2="416" y2="72" class="lf"/>
+<text x="176" y="94" class="t9">PHOTO IN, LIVING ASCII PORTRAIT OUT.</text>
+<text x="176" y="109" class="t9">EYES FOLLOW YOUR CURSOR; RUNS 100%</text>
+<text x="176" y="124" class="t9">IN THE BROWSER, NOTHING UPLOADED.</text>
+<rect x="176" y="148" width="240" height="22" class="lf dash"/>
+<text x="184" y="163" class="t9 a b">JS · CANVAS · ON-DEVICE ML</text>
+<text x="416" y="190" text-anchor="end" class="t7">CLICK TO OPEN ↗</text>
+</svg>

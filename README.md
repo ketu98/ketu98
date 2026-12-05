@@ -1,47 +1,33 @@
-# Hi, I'm Aniket Ghosh 👋
+<div align="center">
 
-## Senior Backend Engineer (.NET & Azure)
-Building scalable backend systems, workflow engines, and cloud-native solutions.
+<img src="assets/bp-title.svg" width="100%" alt="Sheet 01: Aniket Ghosh, Senior Backend Engineer (.NET, Azure, distributed systems, infra as code), Bangalore. Open to remote roles."/>
 
-- 📍 Bangalore, India
-- 📧 aniketghosh98@gmail.com
-- 💼 [LinkedIn](https://linkedin.com/in/your-linkedin)
-- 💻 [GitHub](https://github.com/your-github)
+<a href="https://aniketghosh98.netlify.app/"><img src="https://img.shields.io/badge/PORTFOLIO-aniketghosh98.netlify.app-ffd166?style=for-the-badge&labelColor=0b3270"/></a>
+<a href="https://indiainnumbers.org/faceify/"><img src="https://img.shields.io/badge/TRY-FACEIFY-e8f1ff?style=for-the-badge&labelColor=0b3270"/></a>
+<a href="https://sohogi.onrender.com"><img src="https://img.shields.io/badge/EXPLORE-SOHOGI_SPACE-e8f1ff?style=for-the-badge&labelColor=0b3270"/></a>
 
-## About Me
-I build scalable backend systems and cloud-native applications using .NET and Azure. My recent work includes workflow engines, microservices integration, serverless automation, and enterprise APIs.
+<br/><br/>
 
-## Tech Stack
-- .NET 9
-- ASP.NET Core
-- C#
-- Azure Functions
-- Logic Apps
-- API Management
-- SQL Server
-- Blazor
-- MediatR
-- CQRS
-- Docker
-- Azure DevOps
+<img src="assets/bp-spec.svg" width="100%" alt="Sheet 02: system schematic (Client, APIM, Azure Functions, MediatR/CQRS, Logic Apps, SQL Server, provisioned by Terraform and Azure DevOps) and live GitHub stats."/>
 
-## Featured Project
-### ADR Workflow Engine
-A configurable approval and document routing engine supporting parallel and sequential multi-level approvals.
+<br/><br/>
 
-**Tech Stack:** .NET 9, ASP.NET Core Web API, MediatR, FastEndpoints, SQL Server, Azure DevOps
+<table>
+  <tr>
+    <td><a href="https://github.com/ketu98/faceify"><img src="assets/bp-card-a.svg" width="100%" alt="Detail A: Faceify, photo to living ASCII portrait"/></a></td>
+    <td><a href="https://github.com/ketu98/research-engine"><img src="assets/bp-card-b.svg" width="100%" alt="Detail B: research-engine, autonomous journal-style paper writer"/></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/ketu98/disaster-management"><img src="assets/bp-card-c.svg" width="100%" alt="Detail C: Darjeeling Hills Hazard Watch, disaster early warning"/></a></td>
+    <td><a href="https://github.com/ketu98/sohogi"><img src="assets/bp-card-d.svg" width="100%" alt="Detail D: Sohogi Space, interactive space-learning platform"/></a></td>
+  </tr>
+</table>
 
-**Highlights:**
-- Dynamic approval routing
-- Parallel and sequential workflows
-- Role-based approvals
-- Versioned REST APIs
-- Clean architecture
+<img src="assets/bp-skyline.svg" width="100%" alt="Sheet 03: the last 12 months of contributions drawn as a city skyline, one building per week."/>
 
-## Currently Focusing On
-- Distributed systems
-- Cloud-native backend engineering
-- Remote-ready production projects
+<br/>
 
-## Let's Connect
-I'm open to backend, cloud, and remote engineering opportunities.
+<sub><code>DRAWN IN PYTHON · REDRAWN DAILY BY GITHUB ACTIONS · <a href="scripts/blueprint.py">scripts/blueprint.py</a></code></sub><br/>
+<sub><i>To enjoy life as it is.</i></sub>
+
+</div>
