@@ -106,7 +106,7 @@
 <circle cx="327.5" cy="124.9" r="0.6" fill="#cfe6ff" opacity="0.90" class="tw" style="animation-delay:2.54s;animation-duration:4.8s"/>
 <circle cx="184.5" cy="2.7" r="0.9" fill="#ffe8c2" opacity="0.64"/>
 <text x="36" y="40" class="mono" style="font-size:11px;fill:#7cc4f0">◉ STAR MAP · LAST 12 MONTHS</text>
-<text x="864" y="40" text-anchor="end" style="font-size:14px;font-weight:700"><tspan style="fill:#f2c46d">106</tspan> contributions · every star is a day</text>
+<text x="864" y="40" text-anchor="end" style="font-size:14px;font-weight:700"><tspan style="fill:#f2c46d">118</tspan> contributions · every star is a day</text>
 <circle cx="70.4" cy="82.0" r="1.1" fill="#94a3b8" opacity=".28"/>
 <circle cx="70.4" cy="96.6" r="1.1" fill="#94a3b8" opacity=".28"/>
 <circle cx="70.4" cy="111.2" r="1.1" fill="#94a3b8" opacity=".28"/>
@@ -485,6 +485,7 @@
 <g><circle cx="815.0" cy="169.6" r="10.5" fill="#f2c46d" opacity=".16"/><circle cx="815.0" cy="169.6" r="5.0" fill="#f2c46d" filter="url(#glow)"/><circle cx="815.0" cy="169.6" r="2.0" fill="#fff"/></g>
 <g><circle cx="829.6" cy="82.0" r="5.6" fill="#7cc4f0" opacity=".16"/><circle cx="829.6" cy="82.0" r="2.7" fill="#7cc4f0" filter="url(#glow)"/><circle cx="829.6" cy="82.0" r="1.1" fill="#fff"/></g>
 <g><circle cx="829.6" cy="96.6" r="5.6" fill="#7cc4f0" opacity=".16"/><circle cx="829.6" cy="96.6" r="2.7" fill="#7cc4f0" filter="url(#glow)"/><circle cx="829.6" cy="96.6" r="1.1" fill="#fff"/></g>
+<g class="tw" style="animation-delay:2.27s"><circle cx="829.6" cy="111.2" r="9.0" fill="#ffffff" opacity=".16"/><circle cx="829.6" cy="111.2" r="4.3" fill="#ffffff" filter="url(#glow)"/><circle cx="829.6" cy="111.2" r="1.7" fill="#fff"/></g>
 <text x="825.6" y="66" class="mono" style="font-size:9px;fill:#94a3b8">DEC</text>
 <path d="M-10 186 C270 56 540 206 980 86" fill="none" stroke="url(#trail)" stroke-width="1" stroke-dasharray="2 8" opacity=".6"/>
 <g><g transform="scale(0.6)">
