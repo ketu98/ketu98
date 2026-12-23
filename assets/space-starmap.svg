@@ -486,6 +486,7 @@
 <circle cx="829.6" cy="82.0" r="1.1" fill="#94a3b8" opacity=".28"/>
 <circle cx="829.6" cy="96.6" r="1.1" fill="#94a3b8" opacity=".28"/>
 <circle cx="829.6" cy="111.2" r="1.1" fill="#94a3b8" opacity=".28"/>
+<circle cx="829.6" cy="125.8" r="1.1" fill="#94a3b8" opacity=".28"/>
 <path d="M-10 186 C270 56 540 206 980 86" fill="none" stroke="url(#trail)" stroke-width="1" stroke-dasharray="2 8" opacity=".6"/>
 <g><g transform="scale(0.6)">
   <path class="flame" d="M-34 0 L-62 -7 Q-80 0 -62 7 Z" fill="url(#fire)"/>
